@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-calendar/blob/main/READM
 
 A single-month date panel with single and range selection, min/max dates, disabled rules, week numbers, a date cell slot and full keyboard support.
 
-- Category：Form
-- Since：0.1.0
-- Repository：[UiloOrg/kit-calendar](https://github.com/UiloOrg/kit-calendar)
-- Documentation：[uilo.dev/components/calendar](https://uilo.dev/components/calendar)
+- Category: Form
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-calendar](https://github.com/UiloOrg/kit-calendar)
+- Documentation: [uiloorg.github.io/kit/components/calendar](https://uiloorg.github.io/kit/components/calendar)
 
 ## Install
 

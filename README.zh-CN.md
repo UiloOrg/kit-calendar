@@ -16,7 +16,7 @@
 - 分类：表单
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-calendar](https://github.com/UiloOrg/kit-calendar)
-- 文档：[uilo.dev/zh-CN/components/calendar](https://uilo.dev/zh-CN/components/calendar)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/calendar](https://uiloorg.github.io/kit/zh-CN/components/calendar)
 
 ## 安装
 
