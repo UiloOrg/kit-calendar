@@ -2,6 +2,7 @@ import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
 
+import { clampDate, endOfMonth, getDaysInMonth, isSameYear, parseDate } from '../src';
 import UCalendar from '../src/UCalendar.vue';
 
 enableAutoUnmount(afterEach);
@@ -169,10 +170,139 @@ describe('UCalendar', () => {
 
   it('暴露 selectDate 以编程选中日期', () => {
     const wrapper = mountCalendar();
-    (wrapper.vm as unknown as { selectDate: (value: Date) => void }).selectDate(
-      date(2026, 6, 20),
-    );
+    (wrapper.vm as unknown as { selectDate: (value: Date) => void }).selectDate(date(2026, 6, 20));
     const value = wrapper.emitted('update:modelValue')?.at(-1)?.[0] as Date;
     expect(value.getDate()).toBe(20);
+  });
+
+  it('快选头部的上下页按钮切换月份与年份页', async () => {
+    const wrapper = mountCalendar();
+    await wrapper.findAll('.u-calendar__title-part')[1]?.trigger('click');
+    const monthNav = wrapper.findAll('.u-calendar__quick-header .u-calendar__nav');
+    expect(monthNav).toHaveLength(2);
+    await monthNav[0]?.trigger('click');
+    let value = wrapper.emitted('panelChange')?.at(-1)?.[0] as Date;
+    expect(value.getFullYear()).toBe(2025);
+    await monthNav[1]?.trigger('click');
+    value = wrapper.emitted('panelChange')?.at(-1)?.[0] as Date;
+    expect(value.getFullYear()).toBe(2026);
+
+    await wrapper.findAll('.u-calendar__title-part')[0]?.trigger('click');
+    const yearNav = wrapper.findAll('.u-calendar__quick-header .u-calendar__nav');
+    await yearNav[0]?.trigger('click');
+    expect(wrapper.find('.u-calendar__quick-title').text()).toBe('2004–2015');
+  });
+
+  it('范围预览在指针离开网格后清除', async () => {
+    const wrapper = mountCalendar({ mode: 'range', modelValue: [date(2026, 6, 10), null] });
+    await wrapper
+      .find('[data-date="2026-06-14"]')
+      .trigger('pointerenter', { pointerType: 'mouse' });
+    expect(wrapper.find('[data-date="2026-06-12"]').classes()).toContain('is-preview-range');
+    await wrapper.find('.u-calendar__grid').trigger('pointerleave');
+    expect(wrapper.find('[data-date="2026-06-12"]').classes()).not.toContain('is-preview-range');
+  });
+
+  it('触屏按下时指针捕获失败不抛错', () => {
+    const wrapper = mountCalendar();
+    const grid = wrapper.find('.u-calendar__grid').element as HTMLElement;
+    const original = grid.setPointerCapture;
+    grid.setPointerCapture = () => {
+      throw new Error('unsupported');
+    };
+    expect(() => {
+      grid.dispatchEvent(
+        new PointerEvent('pointerdown', {
+          bubbles: true,
+          pointerType: 'touch',
+          pointerId: 1,
+          clientX: 100,
+        }),
+      );
+    }).not.toThrow();
+    grid.setPointerCapture = original;
+  });
+
+  it('键盘 Home/End/PageDown、Enter 与 Space 选择日期', async () => {
+    const wrapper = mountCalendar({
+      mode: 'range',
+      modelValue: [date(2026, 6, 10), date(2026, 6, 20)],
+    });
+    expect(wrapper.find('[data-date="2026-06-12"]').classes()).toContain('is-in-range');
+    const grid = wrapper.find('.u-calendar__grid');
+
+    await grid.trigger('keydown', { key: 'Home' });
+    await nextTick();
+    await nextTick();
+    expect(document.activeElement?.getAttribute('data-date')).toBe('2026-06-08');
+
+    await grid.trigger('keydown', { key: 'End' });
+    await nextTick();
+    await nextTick();
+    expect(document.activeElement?.getAttribute('data-date')).toBe('2026-06-14');
+
+    await grid.trigger('keydown', { key: 'PageDown' });
+    await nextTick();
+    await nextTick();
+    expect(wrapper.find('[data-date="2026-07-14"]').exists()).toBe(true);
+
+    const before = wrapper.emitted('update:modelValue')?.length ?? 0;
+    await grid.trigger('keydown', { key: 'Enter' });
+    expect(wrapper.emitted('update:modelValue')?.length).toBe(before + 1);
+    await grid.trigger('keydown', { key: ' ' });
+    expect(wrapper.emitted('update:modelValue')?.length).toBe(before + 2);
+    await grid.trigger('keydown', { key: 'Unhandled' });
+    expect(wrapper.emitted('update:modelValue')?.length).toBe(before + 2);
+  });
+
+  it('外部值变化同步焦点与展示月份', async () => {
+    const wrapper = mountCalendar({ modelValue: date(2026, 6, 15) });
+    await wrapper.setProps({ modelValue: date(2026, 8, 10) });
+    await nextTick();
+    expect(wrapper.find('[data-date="2026-08-10"]').attributes('aria-selected')).toBe('true');
+    await wrapper.setProps({ modelValue: null });
+    await nextTick();
+    expect(wrapper.find('[data-date="2026-08-10"]').attributes('aria-selected')).toBe('false');
+  });
+
+  it('暴露 focus 与 root，今日按钮无文案时显示圆点', () => {
+    const wrapper = mountCalendar({ showToday: true });
+    expect(wrapper.find('.u-calendar__today-dot').exists()).toBe(true);
+    const exposed = wrapper.vm as unknown as { root: HTMLElement | null; focus: () => void };
+    expect(exposed.root).toBe(wrapper.find('.u-calendar').element);
+    exposed.focus();
+    expect(document.activeElement?.getAttribute('data-date')).toBe('2026-06-15');
+  });
+});
+
+describe('date-utils', () => {
+  it('计算月末、月天数与同年判断', () => {
+    expect(endOfMonth(date(2026, 2, 10))).toEqual(date(2026, 2, 28));
+    expect(getDaysInMonth(date(2024, 2, 1))).toBe(29);
+    expect(isSameYear(date(2026, 1, 1), date(2026, 12, 31))).toBe(true);
+    expect(isSameYear(date(2025, 1, 1), date(2026, 1, 1))).toBe(false);
+    expect(isSameYear(null, date(2026, 1, 1))).toBe(false);
+  });
+
+  it('parseDate 支持日期字符串、空白与非日期格式', () => {
+    expect(parseDate('')).toBeNull();
+    expect(parseDate('   ')).toBeNull();
+    const local = parseDate('2026-06-15');
+    expect(local?.getFullYear()).toBe(2026);
+    expect(local?.getMonth()).toBe(5);
+    expect(local?.getDate()).toBe(15);
+    const parsed = parseDate('2026/06/15');
+    expect(parsed?.getFullYear()).toBe(2026);
+    expect(parsed?.getMonth()).toBe(5);
+    expect(parseDate('not-a-date')).toBeNull();
+  });
+
+  it('clampDate 收敛到上下界', () => {
+    const lower = date(2026, 6, 10);
+    const upper = date(2026, 6, 20);
+    expect(clampDate(date(2026, 6, 5), lower, upper)).toEqual(lower);
+    expect(clampDate(date(2026, 6, 25), lower, upper)).toEqual(upper);
+    expect(clampDate(date(2026, 6, 15), lower, upper)).toEqual(date(2026, 6, 15));
+    expect(clampDate(date(2026, 6, 15))).toEqual(date(2026, 6, 15));
   });
 });
