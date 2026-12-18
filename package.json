@@ -86,23 +86,5 @@
   },
   "publishConfig": {
     "access": "restricted"
-  },
-  "uilo": {
-    "name": "UCalendar",
-    "since": "0.1.0",
-    "examplesOrder": [
-      "BasicDemo",
-      "RangeDemo",
-      "DisabledDemo",
-      "StatesDemo",
-      "ControlledDemo",
-      "CellSlotDemo"
-    ],
-    "readmeBanner": {
-      "light": "./assets/uilo-kit-lockup.svg",
-      "dark": "./assets/uilo-kit-lockup-dark.svg",
-      "alt": "Uilo Kit",
-      "width": 168
-    }
   }
 }
