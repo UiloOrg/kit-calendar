@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-calendar/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 单月日期面板，支持单选与范围选择、最小/最大日期、禁用规则、周序号、日期格插槽与完整键盘操作。
 
 - 分类：表单
