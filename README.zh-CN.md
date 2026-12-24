@@ -12,7 +12,6 @@
 单月日期面板，支持单选与范围选择、最小/最大日期、禁用规则、周序号、日期格插槽与完整键盘操作。
 
 - 分类：表单
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-calendar](https://github.com/UiloOrg/kit-calendar)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/calendar](https://uiloorg.github.io/kit/zh-CN/components/calendar)
 
