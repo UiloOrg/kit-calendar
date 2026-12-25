@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
-    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://uiloorg.github.io/kit/brand/uilo-kit-lockup-dark.svg" />
+    <img src="https://uiloorg.github.io/kit/brand/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
   </picture>
 </p>
 
@@ -469,7 +469,7 @@ Copy to the start of the day in local time.
 | --------- | ------ | ------- | ----------- |
 | `date`    | `Date` | —       | —           |
 
-**Returns**：`Date`
+**Returns**: `Date`
 
 #### `addDays`
 
@@ -484,7 +484,7 @@ Offset by days from the start of the day.
 | `date`    | `Date`   | —       | —           |
 | `amount`  | `number` | —       | —           |
 
-**Returns**：`Date`
+**Returns**: `Date`
 
 #### `addMonths`
 
@@ -499,7 +499,7 @@ Offset by months, clamping the day to the target month end.
 | `date`    | `Date`   | —       | —           |
 | `amount`  | `number` | —       | —           |
 
-**Returns**：`Date`
+**Returns**: `Date`
 
 #### `addYears`
 
@@ -514,7 +514,7 @@ Offset by years, clamping February 29 to February 28.
 | `date`    | `Date`   | —       | —           |
 | `amount`  | `number` | —       | —           |
 
-**Returns**：`Date`
+**Returns**: `Date`
 
 #### `startOfMonth`
 
@@ -528,7 +528,7 @@ Start of the month.
 | --------- | ------ | ------- | ----------- |
 | `date`    | `Date` | —       | —           |
 
-**Returns**：`Date`
+**Returns**: `Date`
 
 #### `endOfMonth`
 
@@ -542,7 +542,7 @@ End of the month (last day at midnight).
 | --------- | ------ | ------- | ----------- |
 | `date`    | `Date` | —       | —           |
 
-**Returns**：`Date`
+**Returns**: `Date`
 
 #### `getDaysInMonth`
 
@@ -556,7 +556,7 @@ Number of days in the month.
 | --------- | ------ | ------- | ----------- |
 | `date`    | `Date` | —       | —           |
 
-**Returns**：`number`
+**Returns**: `number`
 
 #### `startOfWeek`
 
@@ -571,7 +571,7 @@ First day of the week for the given week start.
 | `date`            | `Date`      | —       | —           |
 | `firstDayOfWeek?` | `WeekStart` | `1`     | —           |
 
-**Returns**：`Date`
+**Returns**: `Date`
 
 #### `isSameDay`
 
@@ -586,7 +586,7 @@ Whether two dates fall on the same calendar day.
 | `left`    | `Date \| null` | —       | —           |
 | `right`   | `Date \| null` | —       | —           |
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `isSameMonth`
 
@@ -601,7 +601,7 @@ Whether two dates fall in the same year and month.
 | `left`    | `Date \| null` | —       | —           |
 | `right`   | `Date \| null` | —       | —           |
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `isSameYear`
 
@@ -616,7 +616,7 @@ Whether two dates fall in the same year.
 | `left`    | `Date \| null` | —       | —           |
 | `right`   | `Date \| null` | —       | —           |
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `parseDate`
 
@@ -630,7 +630,7 @@ Parse a date input into a local `Date`; date-only strings use the local timezone
 | --------- | ----------- | ------- | ----------- |
 | `value`   | `DateInput` | —       | —           |
 
-**Returns**：`Date | null`
+**Returns**: `Date | null`
 
 #### `getWeekNumber`
 
@@ -644,7 +644,7 @@ ISO week number (1–53).
 | --------- | ------ | ------- | ----------- |
 | `date`    | `Date` | —       | —           |
 
-**Returns**：`number`
+**Returns**: `number`
 
 #### `formatDate`
 
@@ -659,7 +659,7 @@ Format a date; supports `yyyy`, `MM`, `dd`, `HH`, `mm`, `ss` and `Q` tokens.
 | `date`     | `Date \| null \| undefined` | —              | —           |
 | `pattern?` | `string`                    | `'yyyy-MM-dd'` | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 #### `clampDate`
 
@@ -675,7 +675,7 @@ Clamp a date into the `[min, max]` range.
 | `min?`    | `DateInput` | —       | —           |
 | `max?`    | `DateInput` | —       | —           |
 
-**Returns**：`Date`
+**Returns**: `Date`
 
 #### `isWithinRange`
 
@@ -691,7 +691,7 @@ Whether the date falls in the inclusive `[start, end]` range.
 | `start`   | `Date \| null` | —       | —           |
 | `end`     | `Date \| null` | —       | —           |
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `buildMonthMatrix`
 
@@ -706,4 +706,4 @@ Build a fixed six-week month grid.
 | `anchor`          | `Date`      | —       | —           |
 | `firstDayOfWeek?` | `WeekStart` | `1`     | —           |
 
-**Returns**：`CalendarWeek[]`
+**Returns**: `CalendarWeek[]`
