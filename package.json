@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-calendar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "UCalendar date panel component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
