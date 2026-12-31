@@ -821,7 +821,6 @@ defineExpose({
   white-space: nowrap;
 }
 
-
 .u-calendar__quick {
   display: flex;
   flex-direction: column;
@@ -877,7 +876,6 @@ defineExpose({
   font-weight: var(--uilo-font-weight-medium);
 }
 
-
 .u-calendar__footer {
   display: flex;
   justify-content: center;
@@ -898,7 +896,6 @@ defineExpose({
   font: inherit;
   font-size: var(--uilo-font-size-13);
 }
-
 
 .u-calendar__today-dot {
   width: var(--uilo-size-8);
@@ -934,7 +931,6 @@ defineExpose({
   stroke-linejoin: round;
   stroke-width: 2;
 }
-
 
 .u-calendar__grid {
   display: flex;
@@ -1041,7 +1037,6 @@ defineExpose({
 .u-calendar__day.is-disabled.is-selected {
   opacity: 0.6;
 }
-
 
 .u-calendar.is-disabled {
   opacity: 0.7;

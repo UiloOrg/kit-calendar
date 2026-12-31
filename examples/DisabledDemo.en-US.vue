@@ -18,9 +18,7 @@ const disableWeekend = (date: Date): boolean => date.getDay() === 0 || date.getD
       :disabled-date="disableWeekend"
       label="Weekdays"
     />
-    <p class="demo__hint">
-      Only weekdays in 2026 can be selected; other dates are disabled.
-    </p>
+    <p class="demo__hint">Only weekdays in 2026 can be selected; other dates are disabled.</p>
   </div>
 </template>
 
